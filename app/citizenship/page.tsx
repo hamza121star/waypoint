@@ -21,6 +21,7 @@ export default function CitizenshipPage() {
   return (
     <div className="space-y-8">
       <PageIntro
+        translationKey="citizenship"
         eyebrow="Citizenship"
         title="Follow the N-400 journey with a simpler view of the steps that applicants actually experience."
         description="This page turns naturalization into a clear sequence: filing, biometrics, interview, civics testing, oath, and local office timing patterns."

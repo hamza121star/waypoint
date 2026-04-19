@@ -1,7 +1,7 @@
 import type { ProcessingRecord, Urgency } from "@/app/_lib/types";
 
-export function formatDisplayDate(date: string) {
-  return new Intl.DateTimeFormat("en-US", {
+export function formatDisplayDate(date: string, locale = "en-US") {
+  return new Intl.DateTimeFormat(locale, {
     month: "short",
     day: "numeric",
     year: "numeric",
@@ -35,13 +35,19 @@ export function getStatusClasses(statusLabel: string) {
   }
 }
 
-export function getTrendLabel(record: ProcessingRecord) {
+export function getTrendLabel(
+  record: ProcessingRecord,
+  labels?: {
+    steady: string;
+    monthAbbrev: string;
+  },
+) {
   const delta = Math.abs(record.currentEstimateMonths - record.priorEstimateMonths);
   if (delta < 0.05) {
-    return "Steady";
+    return labels?.steady ?? "Steady";
   }
 
-  const formattedDelta = `${delta.toFixed(1)} mo`;
+  const formattedDelta = `${delta.toFixed(1)} ${labels?.monthAbbrev ?? "mo"}`;
   if (record.currentEstimateMonths > record.priorEstimateMonths) {
     return `+${formattedDelta}`;
   }

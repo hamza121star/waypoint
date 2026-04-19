@@ -1,3 +1,6 @@
+"use client";
+
+import { useLanguage } from "@/app/_components/language-provider";
 import type { ProcessingRecord } from "@/app/_lib/types";
 import {
   formatDisplayDate,
@@ -6,15 +9,16 @@ import {
 } from "@/app/_lib/helpers";
 
 export function ProcessingTable({ records }: { records: ProcessingRecord[] }) {
+  const { copy, locale } = useLanguage();
+
   return (
     <section className="theme-card rounded-[28px] border border-[var(--line)] p-5 shadow-[0_18px_50px_-40px_rgba(15,23,42,0.35)] sm:p-6">
       <div className="flex flex-col gap-1">
         <h2 className="text-lg font-semibold tracking-tight text-slate-950">
-          Comparison table
+          {copy.common.comparisonTable}
         </h2>
         <p className="text-sm leading-7 text-slate-600">
-          Responsive view of mocked estimates summarized from official reporting
-          pages for readability.
+          {copy.common.comparisonTableDescription}
         </p>
       </div>
 
@@ -38,16 +42,21 @@ export function ProcessingTable({ records }: { records: ProcessingRecord[] }) {
 
             <dl className="mt-4 grid grid-cols-2 gap-3 text-sm text-slate-600">
               <div>
-                <dt className="font-medium text-slate-950">Office</dt>
+                <dt className="font-medium text-slate-950">{copy.common.office}</dt>
                 <dd>{record.office}</dd>
               </div>
               <div>
-                <dt className="font-medium text-slate-950">Trend</dt>
-                <dd className={getTrendTone(record)}>{getTrendLabel(record)}</dd>
+                <dt className="font-medium text-slate-950">{copy.common.trend}</dt>
+                <dd className={getTrendTone(record)}>
+                  {getTrendLabel(record, {
+                    steady: copy.common.steady,
+                    monthAbbrev: copy.common.monthAbbrev,
+                  })}
+                </dd>
               </div>
               <div className="col-span-2">
-                <dt className="font-medium text-slate-950">Last updated</dt>
-                <dd>{formatDisplayDate(record.lastUpdated)}</dd>
+                <dt className="font-medium text-slate-950">{copy.common.lastUpdated}</dt>
+                <dd>{formatDisplayDate(record.lastUpdated, locale)}</dd>
               </div>
             </dl>
           </article>
@@ -58,12 +67,12 @@ export function ProcessingTable({ records }: { records: ProcessingRecord[] }) {
         <table className="min-w-full divide-y divide-slate-200 text-left text-sm">
           <thead className="bg-slate-50">
             <tr className="text-slate-600">
-              <th className="px-4 py-3 font-semibold">Form</th>
-              <th className="px-4 py-3 font-semibold">Category</th>
-              <th className="px-4 py-3 font-semibold">Office</th>
-              <th className="px-4 py-3 font-semibold">Current</th>
-              <th className="px-4 py-3 font-semibold">Trend</th>
-              <th className="px-4 py-3 font-semibold">Last updated</th>
+              <th className="px-4 py-3 font-semibold">{copy.common.form}</th>
+              <th className="px-4 py-3 font-semibold">{copy.common.category}</th>
+              <th className="px-4 py-3 font-semibold">{copy.common.office}</th>
+              <th className="px-4 py-3 font-semibold">{copy.common.current}</th>
+              <th className="px-4 py-3 font-semibold">{copy.common.trend}</th>
+              <th className="px-4 py-3 font-semibold">{copy.common.lastUpdated}</th>
             </tr>
           </thead>
           <tbody className="divide-y divide-slate-200 bg-white">
@@ -78,10 +87,13 @@ export function ProcessingTable({ records }: { records: ProcessingRecord[] }) {
                   {record.currentEstimateLabel}
                 </td>
                 <td className={`px-4 py-4 font-medium ${getTrendTone(record)}`}>
-                  {getTrendLabel(record)}
+                  {getTrendLabel(record, {
+                    steady: copy.common.steady,
+                    monthAbbrev: copy.common.monthAbbrev,
+                  })}
                 </td>
                 <td className="px-4 py-4 text-slate-700">
-                  {formatDisplayDate(record.lastUpdated)}
+                  {formatDisplayDate(record.lastUpdated, locale)}
                 </td>
               </tr>
             ))}

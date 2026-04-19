@@ -7,7 +7,6 @@ import { SiteHeader } from "@/app/_components/site-header";
 import { TermsGate } from "@/app/_components/terms-gate";
 import {
   defaultLanguage,
-  getLanguageMetadata,
   languageStorageKey,
 } from "@/app/_lib/i18n";
 import { siteDescription, siteName } from "@/app/_lib/data";

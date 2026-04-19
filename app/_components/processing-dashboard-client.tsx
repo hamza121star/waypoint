@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 
+import { useLanguage } from "@/app/_components/language-provider";
 import { FilterBar, FilterSelect } from "@/app/_components/filter-bar";
 import { ProcessingTable } from "@/app/_components/processing-table";
 import { processingRecords } from "@/app/_lib/data";
@@ -12,6 +13,7 @@ function getUniqueOptions(values: string[]) {
 }
 
 export function ProcessingDashboardClient() {
+  const { copy, locale } = useLanguage();
   const [form, setForm] = useState("all");
   const [category, setCategory] = useState("all");
   const [office, setOffice] = useState("all");
@@ -39,15 +41,15 @@ export function ProcessingDashboardClient() {
   return (
     <div className="space-y-6">
       <FilterBar
-        title="Filter processing summaries"
-        description="These mock summaries are designed for readability. Official processing times vary by case facts, staffing, transfers, and changing agency methods."
+        title={copy.processing.filterTitle}
+        description={copy.processing.filterDescription}
       >
         <div className="grid gap-4 md:grid-cols-3">
           <FilterSelect
-            label="Form"
+            label={copy.processing.formLabel}
             options={getUniqueOptions(processingRecords.map((record) => record.form)).map(
               (value) => ({
-                label: value === "all" ? "All forms" : value,
+                label: value === "all" ? copy.common.allForms : value,
                 value,
               }),
             )}
@@ -55,22 +57,22 @@ export function ProcessingDashboardClient() {
             onChange={setForm}
           />
           <FilterSelect
-            label="Category"
+            label={copy.processing.categoryLabel}
             options={getUniqueOptions(
               processingRecords.map((record) => record.category),
             ).map((value) => ({
-              label: value === "all" ? "All categories" : value,
+              label: value === "all" ? copy.common.allCategories : value,
               value,
             }))}
             value={category}
             onChange={setCategory}
           />
           <FilterSelect
-            label="Service center / field office"
+            label={copy.processing.officeLabel}
             options={getUniqueOptions(
               processingRecords.map((record) => record.office),
             ).map((value) => ({
-              label: value === "all" ? "All offices" : value,
+              label: value === "all" ? copy.common.allOffices : value,
               value,
             }))}
             value={office}
@@ -81,7 +83,7 @@ export function ProcessingDashboardClient() {
 
       <div className="grid gap-4 lg:grid-cols-3">
         <article className="rounded-[28px] border border-[var(--line)] bg-white p-5 shadow-[0_18px_50px_-40px_rgba(15,23,42,0.35)]">
-          <p className="text-sm font-semibold text-slate-500">Featured estimate</p>
+          <p className="text-sm font-semibold text-slate-500">{copy.processing.featuredEstimate}</p>
           <h2 className="mt-3 text-3xl font-semibold tracking-tight text-slate-950">
             {featuredRecord.currentEstimateLabel}
           </h2>
@@ -89,12 +91,16 @@ export function ProcessingDashboardClient() {
             {featuredRecord.form} / {featuredRecord.category}
           </p>
           <p className="mt-3 text-sm font-medium text-slate-800">
-            Trend vs prior period: {getTrendLabel(featuredRecord)}
+            {copy.common.trendVsPrior}:{" "}
+            {getTrendLabel(featuredRecord, {
+              steady: copy.common.steady,
+              monthAbbrev: copy.common.monthAbbrev,
+            })}
           </p>
         </article>
 
         <article className="rounded-[28px] border border-[var(--line)] bg-white p-5 shadow-[0_18px_50px_-40px_rgba(15,23,42,0.35)]">
-          <p className="text-sm font-semibold text-slate-500">Fastest in current view</p>
+          <p className="text-sm font-semibold text-slate-500">{copy.processing.fastest}</p>
           <h2 className="mt-3 text-3xl font-semibold tracking-tight text-slate-950">
             {fastestRecord.currentEstimateLabel}
           </h2>
@@ -102,12 +108,12 @@ export function ProcessingDashboardClient() {
             {fastestRecord.form} / {fastestRecord.category}
           </p>
           <p className="mt-3 text-sm font-medium text-slate-800">
-            Office: {fastestRecord.office}
+            {copy.common.office}: {fastestRecord.office}
           </p>
         </article>
 
         <article className="rounded-[28px] border border-[var(--line)] bg-white p-5 shadow-[0_18px_50px_-40px_rgba(15,23,42,0.35)]">
-          <p className="text-sm font-semibold text-slate-500">Slowest in current view</p>
+          <p className="text-sm font-semibold text-slate-500">{copy.processing.slowest}</p>
           <h2 className="mt-3 text-3xl font-semibold tracking-tight text-slate-950">
             {slowestRecord.currentEstimateLabel}
           </h2>
@@ -115,7 +121,7 @@ export function ProcessingDashboardClient() {
             {slowestRecord.form} / {slowestRecord.category}
           </p>
           <p className="mt-3 text-sm font-medium text-slate-800">
-            Last updated: {formatDisplayDate(freshestRecord.lastUpdated)}
+            {copy.common.lastUpdated}: {formatDisplayDate(freshestRecord.lastUpdated, locale)}
           </p>
         </article>
       </div>
@@ -123,12 +129,10 @@ export function ProcessingDashboardClient() {
       <div className="grid gap-6 xl:grid-cols-[0.95fr_1.05fr]">
         <section className="theme-card rounded-[28px] border border-[var(--line)] p-5 shadow-[0_18px_50px_-40px_rgba(15,23,42,0.35)] sm:p-6">
           <h2 className="text-lg font-semibold tracking-tight text-slate-950">
-            Current timing context
+            {copy.processing.currentTimingContext}
           </h2>
           <p className="mt-3 text-sm leading-7 text-slate-600">
-            Instead of a trend visual without enough case detail, this section
-            keeps the focus on the forms and offices people are most likely to
-            compare in the current filtered view.
+            {copy.processing.currentTimingContextDescription}
           </p>
           <div className="mt-5 space-y-3">
             {recordsToShow.slice(0, 3).map((record) => (
@@ -153,7 +157,11 @@ export function ProcessingDashboardClient() {
                   {record.office}
                 </p>
                 <p className="mt-2 text-sm font-medium text-slate-800">
-                  Trend vs prior period: {getTrendLabel(record)}
+                  {copy.common.trendVsPrior}:{" "}
+                  {getTrendLabel(record, {
+                    steady: copy.common.steady,
+                    monthAbbrev: copy.common.monthAbbrev,
+                  })}
                 </p>
               </article>
             ))}
@@ -162,24 +170,21 @@ export function ProcessingDashboardClient() {
 
         <section className="theme-card rounded-[28px] border border-[var(--line)] p-5 shadow-[0_18px_50px_-40px_rgba(15,23,42,0.35)] sm:p-6">
           <h2 className="text-lg font-semibold tracking-tight text-slate-950">
-            Read this carefully
+            {copy.processing.readCarefully}
           </h2>
           <p className="mt-3 text-sm leading-7 text-slate-600">
-            USCIS and related agencies present averages in different ways, and
-            an individual case can move faster or slower than the public summary.
-            Waypoint is organizing the information for readability, not
-            predicting a case outcome.
+            {copy.processing.readCarefullyBody}
           </p>
           <div className="mt-5 rounded-[22px] bg-slate-50 p-4">
-            <p className="text-sm font-semibold text-slate-950">Featured note</p>
+            <p className="text-sm font-semibold text-slate-950">{copy.common.featuredNote}</p>
             <p className="mt-2 text-sm leading-7 text-slate-600">{featuredRecord.note}</p>
           </div>
           <div className="mt-5 rounded-[22px] bg-[var(--accent-soft)] p-4">
             <p className="text-sm font-semibold text-[var(--accent)]">
-              Last updated in current view
+              {copy.processing.lastUpdatedInView}
             </p>
             <p className="mt-2 text-sm leading-7 text-slate-700">
-              {formatDisplayDate(freshestRecord.lastUpdated)}
+              {formatDisplayDate(freshestRecord.lastUpdated, locale)}
             </p>
           </div>
         </section>

@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useState } from "react";
 
+import { useLanguage } from "@/app/_components/language-provider";
 import {
   journeyProfiles,
   policyUpdates,
@@ -11,12 +12,14 @@ import {
 import type { AudienceTag } from "@/app/_lib/types";
 
 export function HomeGuideClient() {
+  const { copy } = useLanguage();
   const [selectedAudience, setSelectedAudience] =
     useState<AudienceTag>("Green Card");
 
   const selectedProfile = journeyProfiles.find(
     (profile) => profile.audience === selectedAudience,
   )!;
+  const localizedProfile = copy.journeyProfiles[selectedAudience];
 
   const relevantUpdates = policyUpdates
     .filter((update) => update.audienceTags.includes(selectedAudience))
@@ -36,16 +39,13 @@ export function HomeGuideClient() {
       <div className="theme-panel rounded-[36px] border border-white/80 p-6 shadow-[0_24px_70px_-44px_rgba(15,23,42,0.45)] sm:p-8">
         <div className="max-w-3xl">
           <p className="text-sm font-semibold uppercase tracking-[0.18em] text-[var(--accent)]">
-            Start here
+            {copy.home.startHere}
           </p>
           <h2 className="mt-3 text-3xl font-semibold tracking-tight text-slate-950">
-            Choose the path you want to follow.
+            {copy.home.choosePathTitle}
           </h2>
           <p className="mt-3 text-base leading-8 text-slate-600">
-            Waypoint keeps the opening decision simple: pick the immigration
-            track that best matches your situation, then we surface the most
-            relevant policy changes and timing signals instead of throwing every
-            module at you on day one.
+            {copy.home.choosePathDescription}
           </p>
         </div>
 
@@ -64,7 +64,7 @@ export function HomeGuideClient() {
                     : "border-[var(--line)] bg-white text-slate-700 hover:border-slate-300 hover:text-slate-950"
                 }`}
               >
-                {profile.audience}
+                {copy.audiences[profile.audience]}
               </button>
             );
           })}
@@ -73,39 +73,40 @@ export function HomeGuideClient() {
         <div className="mt-6 grid gap-4 lg:grid-cols-[1.1fr_0.9fr]">
           <article className="theme-card-soft rounded-[28px] border border-white/80 p-5 shadow-[0_16px_36px_-34px_rgba(15,23,42,0.42)]">
             <p className="text-xs font-semibold uppercase tracking-[0.16em] text-slate-500">
-              Selected journey
+              {copy.home.selectedJourney}
             </p>
             <h3 className="mt-3 text-2xl font-semibold tracking-tight text-slate-950">
-              {selectedProfile.title}
+              {localizedProfile.title}
             </h3>
             <p className="mt-3 text-sm leading-7 text-slate-600">
-              {selectedProfile.intro}
+              {localizedProfile.intro}
             </p>
             <p className="mt-4 text-sm font-medium text-slate-800">
-              {selectedProfile.focus}
+              {localizedProfile.focus}
             </p>
             <p className="mt-4 text-sm leading-7 text-slate-600">
-              If you have been refreshing several official pages and still
-              feeling unsure what actually matters, this view is meant to lower
-              that effort and give you a steadier starting point.
+              {copy.home.selectedJourneySupport}
             </p>
           </article>
 
           <article className="theme-panel-strong rounded-[28px] border border-[var(--line)] p-5 text-white shadow-[0_16px_36px_-34px_rgba(15,23,42,0.55)]">
             <p className="text-xs font-semibold uppercase tracking-[0.16em] text-blue-200">
-              What to watch
+              {copy.home.whatToWatch}
             </p>
             <p className="mt-3 text-lg font-semibold tracking-tight">
-              {selectedProfile.keySignal}
+              {localizedProfile.keySignal}
             </p>
             <p className="mt-4 text-sm leading-7 text-slate-300">
-              Processing focus: {selectedProfile.trendLabel}
+              {copy.home.processingFocus}: {localizedProfile.trendLabel}
+            </p>
+            <p className="mt-4 text-sm leading-7 text-slate-300">
+              {copy.home.nextBestStepDescription}
             </p>
             <Link
               href={selectedProfile.href}
               className="mt-6 inline-flex rounded-full bg-white px-4 py-2 text-sm font-semibold text-slate-950 transition hover:bg-slate-100"
             >
-              Open this journey
+              {copy.home.openThisJourney}
             </Link>
           </article>
         </div>
@@ -116,18 +117,17 @@ export function HomeGuideClient() {
           <div className="flex min-h-20 items-end justify-between gap-4">
             <div>
               <h2 className="text-2xl font-semibold tracking-tight text-slate-950">
-                Relevant now
+                {copy.home.relevantNow}
               </h2>
               <p className="mt-2 text-sm leading-7 text-slate-600">
-                A short list of updates that are most likely to matter for the
-                path you picked.
+                {copy.home.relevantNowDescription}
               </p>
             </div>
             <Link
               href="/policy-tracker"
               className="text-sm font-semibold text-[var(--accent)] transition hover:text-blue-700"
             >
-              See all updates
+              {copy.common.seeAllUpdates}
             </Link>
           </div>
           <div className="mt-6 grid gap-3 md:grid-cols-2 md:auto-rows-fr">
@@ -157,8 +157,7 @@ export function HomeGuideClient() {
             ))}
           </div>
           <div className="mt-5 rounded-[22px] border border-white/80 bg-white/70 px-4 py-3 text-sm leading-7 text-slate-600">
-            The goal here is not to make every update feel urgent. It is to
-            help you spot the ones most likely to change how you plan next.
+            {copy.common.localizationNote}
           </div>
         </section>
 
@@ -168,18 +167,17 @@ export function HomeGuideClient() {
               <div className="flex min-h-20 items-end justify-between gap-4">
                 <div>
                   <h2 className="text-2xl font-semibold tracking-tight text-slate-950">
-                    Timing snapshot
+                    {copy.home.timingSnapshot}
                   </h2>
                   <p className="mt-2 text-sm leading-7 text-slate-600">
-                    A compact read of current wait-time summaries with labels
-                    that explain why each number matters.
+                    {copy.home.timingSnapshotDescription}
                   </p>
                 </div>
                 <Link
                   href="/processing-times"
                   className="text-sm font-semibold text-[var(--accent)] transition hover:text-blue-700"
                 >
-                  Full dashboard
+                  {copy.common.fullDashboard}
                 </Link>
               </div>
 
@@ -190,7 +188,7 @@ export function HomeGuideClient() {
                     className="flex h-full flex-col rounded-[22px] border border-white bg-white/90 p-4 shadow-[0_16px_36px_-34px_rgba(15,23,42,0.45)]"
                   >
                     <p className="text-xs font-semibold uppercase tracking-[0.16em] text-slate-500">
-                      Typical form to watch
+                      {copy.home.typicalFormToWatch}
                     </p>
                     <h3 className="mt-2 text-base font-semibold tracking-tight text-slate-950">
                       {record.form}
@@ -205,34 +203,29 @@ export function HomeGuideClient() {
                       {record.office}
                     </p>
                     <p className="mt-4 text-sm font-medium text-slate-800">
-                      Last updated {record.lastUpdated}
+                      {copy.home.lastUpdatedPrefix} {record.lastUpdated}
                     </p>
                   </article>
                 ))}
               </div>
 
               <p className="mt-5 rounded-[22px] border border-white/80 bg-white/70 px-4 py-3 text-sm leading-7 text-slate-600">
-                Official times vary by case facts, staffing, transfers, and
-                agency methodology. Waypoint summarizes them for readability so
-                you can stay oriented without constantly second-guessing what
-                you&apos;re seeing.
+                {copy.home.snapshotNote}
               </p>
             </>
           ) : (
             <article className="rounded-[24px] border border-[var(--line)] bg-white p-5">
               <h2 className="text-2xl font-semibold tracking-tight text-slate-950">
-                Timing snapshot
+                {copy.home.noTimingTitle}
               </h2>
               <p className="mt-3 text-sm leading-7 text-slate-600">
-                Not every journey has a clean public processing-time dataset.
-                For visa stamping, Waypoint focuses more on DOS alerts,
-                appointment policy changes, and interview readiness guidance.
+                {copy.home.noTimingDescription}
               </p>
               <Link
                 href="/policy-tracker"
                 className="mt-5 inline-flex rounded-full border border-[var(--line)] px-4 py-2 text-sm font-semibold text-slate-700 transition hover:border-slate-300 hover:text-slate-950"
               >
-                View policy tracker instead
+                {copy.home.viewPolicyTracker}
               </Link>
             </article>
           )}

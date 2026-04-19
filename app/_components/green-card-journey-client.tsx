@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 
+import { useLanguage } from "@/app/_components/language-provider";
 import { OverviewCardGrid } from "@/app/_components/overview-card-grid";
 import { Timeline } from "@/app/_components/timeline";
 import { UpdateCard } from "@/app/_components/update-card";
@@ -440,6 +441,7 @@ const greenCardPaths: Record<
 };
 
 export function GreenCardJourneyClient() {
+  const { copy } = useLanguage();
   const [selectedPath, setSelectedPath] = useState<GreenCardPathId>("eb2");
   const [selectedChargeability, setSelectedChargeability] =
     useState<ChargeabilityId>("all-chargeability");
@@ -458,17 +460,16 @@ export function GreenCardJourneyClient() {
       <section className="theme-panel rounded-[36px] border border-white/80 p-6 shadow-[0_24px_70px_-44px_rgba(15,23,42,0.45)] sm:p-8">
         <div className="max-w-3xl">
           <p className="text-sm font-semibold uppercase tracking-[0.18em] text-[var(--accent)]">
-            Journey setup
+            {copy.greenCard.journeySetup}
           </p>
           <h2 className="mt-3 text-3xl font-semibold tracking-tight text-slate-950">
-            Set your category first, then read the journey in order.
+            {copy.greenCard.title}
           </h2>
           <p className="mt-3 text-base leading-8 text-slate-600">
-            Employment-based cases can feel overwhelming because people are often
-            tracking petitions, visa bulletin movement, work authorization, and
-            life planning at the same time. This setup is meant to make the map
-            easier to read before the details pile up and every next step starts
-            feeling urgent at once.
+            {copy.greenCard.description}
+          </p>
+          <p className="mt-3 text-sm leading-7 text-slate-500">
+            {copy.greenCard.precisionNote}
           </p>
         </div>
 
@@ -476,7 +477,7 @@ export function GreenCardJourneyClient() {
           <div className="space-y-4">
             <div>
               <p className="text-sm font-semibold text-slate-950">
-                Employment-based category
+                {copy.greenCard.categoryLabel}
               </p>
               <div className="mt-3 flex flex-wrap gap-2">
                 {(Object.keys(greenCardPaths) as GreenCardPathId[]).map((key) => {
@@ -502,7 +503,7 @@ export function GreenCardJourneyClient() {
             </div>
 
             <label className="grid gap-2 text-sm font-semibold text-slate-950">
-              <span>Country of chargeability / visa bulletin column</span>
+              <span>{copy.greenCard.chargeabilityLabel}</span>
               <select
                 value={selectedChargeability}
                 onChange={(event) =>
@@ -521,13 +522,13 @@ export function GreenCardJourneyClient() {
 
           <article className="theme-panel-strong rounded-[28px] border border-[var(--line)] p-5 text-white">
             <p className="text-xs font-semibold uppercase tracking-[0.16em] text-blue-200">
-              Official framing
+              {copy.greenCard.officialFraming}
             </p>
             <h3 className="mt-3 text-2xl font-semibold tracking-tight">
               {path.officialName}
             </h3>
             <p className="mt-4 text-sm leading-7 text-slate-300">
-              Watch the visa bulletin row{" "}
+              {copy.greenCard.watchRowPrefix}{" "}
               <span className="font-semibold text-white">
                 {path.visaBulletinCategory}
               </span>{" "}
@@ -545,16 +546,16 @@ export function GreenCardJourneyClient() {
       </section>
 
       <OverviewCardGrid
-        title="Journey stage cards"
-        description="A clearer overview of the major stages that usually shape timing, planning, and uncertainty in an employment-based green card case."
+        title={copy.greenCard.journeyStageCardsTitle}
+        description={copy.greenCard.journeyStageCardsDescription}
         items={path.overview}
         columns="md:grid-cols-2 xl:grid-cols-4"
         showIndex
       />
 
       <Timeline
-        title="Employment-based timeline"
-        description="A shorter step-by-step map designed to help users see the flow, hold onto the big picture, and understand what each stage is trying to do."
+        title={copy.greenCard.timelineTitle}
+        description={copy.greenCard.timelineDescription}
         items={path.timeline}
       />
 
@@ -562,11 +563,10 @@ export function GreenCardJourneyClient() {
         <div className="space-y-4">
           <div>
             <h2 className="text-2xl font-semibold tracking-tight text-slate-950">
-              Relevant update feed
+              {copy.greenCard.relevantFeedTitle}
             </h2>
             <p className="mt-2 max-w-3xl text-sm leading-7 text-slate-600">
-              A short feed keeps this page focused on orientation first and
-              policy reading second.
+              {copy.greenCard.relevantFeedDescription}
             </p>
           </div>
           {relevantUpdates.map((update) => (
@@ -576,15 +576,15 @@ export function GreenCardJourneyClient() {
 
         <article className="theme-panel rounded-[32px] border border-[var(--line)] p-6 shadow-[0_20px_55px_-40px_rgba(15,23,42,0.35)] sm:p-8">
           <h2 className="text-2xl font-semibold tracking-tight text-slate-950">
-            What this page is trying to do
+            {copy.greenCard.pageIntentTitle}
           </h2>
           <p className="mt-3 text-sm leading-7 text-slate-600">
-            Employment-based applicants are often trying to make life decisions
-            while the process moves in stages they cannot fully control.
-            Waypoint is trying to reduce that fog by making the structure
-            clearer without pretending the process is emotionally easy.
+            {copy.greenCard.pageIntentBody1}
           </p>
           <p className="mt-4 text-sm leading-7 text-slate-700">{path.note}</p>
+          <p className="mt-4 text-xs font-medium uppercase tracking-[0.16em] text-slate-500">
+            {copy.greenCard.officialSourcesLabel}
+          </p>
           <ul className="mt-5 space-y-3 text-sm font-medium text-[var(--accent)]">
             <li>
               <a

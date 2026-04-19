@@ -30,6 +30,7 @@ export default function WorkStudentVisasPage() {
   return (
     <div className="space-y-8">
       <PageIntro
+        translationKey="workStudent"
         eyebrow="Work & Student Visas"
         title="Keep work visas, F-1 status, OPT, STEM OPT, and stamping updates in one place."
         description="Workers and students often need both USCIS filing context and DOS interview context. This page splits those tracks while still showing where they intersect."

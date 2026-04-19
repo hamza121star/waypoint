@@ -11,6 +11,7 @@ export default function AboutPage() {
   return (
     <div className="space-y-8">
       <PageIntro
+        translationKey="about"
         eyebrow="Terms of Use / Methodology / Disclaimer"
         title="Use Waypoint as a guide to public immigration information, not as a source of legal advice."
         description="This page explains the terms users agree to when entering the site, along with the product's methodology, scope limits, and informational intent."

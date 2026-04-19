@@ -1,3 +1,6 @@
+"use client";
+
+import { useLanguage } from "@/app/_components/language-provider";
 import type { PolicyUpdate } from "@/app/_lib/types";
 import {
   formatDisplayDate,
@@ -12,16 +15,18 @@ export function UpdateCard({
   update: PolicyUpdate;
   compact?: boolean;
 }) {
+  const { copy, locale } = useLanguage();
+
   return (
     <article className="theme-panel rounded-[30px] border border-white/80 p-5 shadow-[0_20px_55px_-38px_rgba(15,23,42,0.35)]">
       <div className="flex flex-wrap items-center gap-2 text-xs font-semibold">
         <span
           className={`rounded-full px-2.5 py-1 ring-1 ${getUrgencyClasses(update.urgency)}`}
         >
-          {update.urgency} priority
+          {copy.urgencyLabels[update.urgency]} {copy.common.prioritySuffix}
         </span>
         <span className={`rounded-full px-2.5 py-1 ${getStatusClasses(update.statusLabel)}`}>
-          {update.statusLabel}
+          {copy.statusLabels[update.statusLabel]}
         </span>
         <span className="rounded-full bg-slate-100 px-2.5 py-1 text-slate-600">
           {update.sourceAgency}
@@ -34,22 +39,22 @@ export function UpdateCard({
 
       <dl className="mt-4 grid gap-3 text-sm text-slate-600 sm:grid-cols-2">
         <div>
-          <dt className="font-medium text-slate-950">Published</dt>
-          <dd>{formatDisplayDate(update.publishedDate)}</dd>
+          <dt className="font-medium text-slate-950">{copy.common.published}</dt>
+          <dd>{formatDisplayDate(update.publishedDate, locale)}</dd>
         </div>
         <div>
-          <dt className="font-medium text-slate-950">Effective</dt>
-          <dd>{formatDisplayDate(update.effectiveDate)}</dd>
+          <dt className="font-medium text-slate-950">{copy.common.effective}</dt>
+          <dd>{formatDisplayDate(update.effectiveDate, locale)}</dd>
         </div>
         <div className="sm:col-span-2">
-          <dt className="font-medium text-slate-950">Impacted audience</dt>
+          <dt className="font-medium text-slate-950">{copy.common.impactedAudience}</dt>
           <dd className="mt-2 flex flex-wrap gap-2">
             {update.audienceTags.map((tag) => (
               <span
                 key={tag}
                 className="rounded-full border border-slate-200 bg-slate-50 px-2.5 py-1 text-xs font-medium text-slate-700"
               >
-                {tag}
+                {copy.audiences[tag]}
               </span>
             ))}
           </dd>
@@ -61,7 +66,7 @@ export function UpdateCard({
       {!compact ? (
         <div className="mt-5 rounded-[20px] bg-slate-50 p-4">
           <p className="text-xs font-semibold uppercase tracking-[0.16em] text-slate-500">
-            What this means
+            {copy.common.whatThisMeans}
           </p>
           <p className="mt-2 text-sm leading-7 text-slate-700">{update.actionNeeded}</p>
         </div>
@@ -77,7 +82,7 @@ export function UpdateCard({
           rel="noreferrer"
           className="text-sm font-semibold text-[var(--accent)] transition hover:text-blue-700"
         >
-          View official source
+          {copy.common.viewOfficialSource}
         </a>
       </div>
     </article>
