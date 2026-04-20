@@ -56,47 +56,47 @@ export function TermsGate() {
         aria-labelledby="terms-gate-title"
         aria-modal="true"
         role="dialog"
-        className="theme-panel mx-auto my-3 w-full max-w-2xl overflow-y-auto rounded-[28px] border border-white/75 p-5 shadow-[0_28px_80px_-40px_rgba(15,23,42,0.75)] sm:my-6 sm:max-h-[calc(100dvh-3rem)] sm:rounded-[32px] sm:p-8"
+        className="theme-panel mx-auto my-3 w-full max-w-2xl overflow-y-auto rounded-[28px] border border-white/75 p-4 shadow-[0_28px_80px_-40px_rgba(15,23,42,0.75)] sm:my-6 sm:max-h-[calc(100dvh-3rem)] sm:rounded-[32px] sm:p-8"
         style={{ maxHeight: "calc(100dvh - 1.5rem)" }}
       >
         <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
-          <p className="text-sm font-semibold uppercase tracking-[0.18em] text-[var(--accent)]">
+          <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[var(--accent)] sm:text-sm sm:tracking-[0.18em]">
             {copy.termsGate.eyebrow}
           </p>
-          <LanguageSelect />
+          <LanguageSelect compact />
         </div>
         <h2
           id="terms-gate-title"
-          className="mt-3 text-3xl font-semibold tracking-tight text-slate-950"
+          className="mt-3 max-w-xl text-2xl font-semibold tracking-tight text-slate-950 sm:text-3xl"
         >
           {copy.termsGate.title}
         </h2>
-        <div className="mt-5 space-y-4 text-sm leading-7 text-slate-600">
+        <div className="mt-4 rounded-[24px] border border-slate-200/80 bg-white px-4 py-4 text-sm leading-7 text-slate-800 shadow-[0_18px_40px_-36px_rgba(15,23,42,0.35)] sm:px-5">
           <p>{copy.termsGate.intro}</p>
         </div>
 
-        <div className="mt-6 grid gap-3 sm:grid-cols-3">
-          <article className="rounded-[22px] border border-[var(--line)] bg-white/75 p-4 text-sm leading-7 text-slate-700">
-            <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[var(--accent)]">
+        <div className="mt-5 grid gap-3 sm:grid-cols-3">
+          <article className="theme-card rounded-[22px] border border-slate-200/80 p-4 text-sm leading-6 text-slate-800 shadow-[0_16px_34px_-32px_rgba(15,23,42,0.28)]">
+            <p className="text-xs font-semibold uppercase tracking-[0.14em] text-[var(--accent)]">
               {copy.termsGate.doesTitle}
             </p>
-            <p className="mt-2">{copy.termsGate.doesBody}</p>
+            <p className="mt-2.5">{copy.termsGate.doesBody}</p>
           </article>
-          <article className="rounded-[22px] border border-[var(--line)] bg-white/75 p-4 text-sm leading-7 text-slate-700">
-            <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[var(--accent)]">
+          <article className="theme-card rounded-[22px] border border-slate-200/80 p-4 text-sm leading-6 text-slate-800 shadow-[0_16px_34px_-32px_rgba(15,23,42,0.28)]">
+            <p className="text-xs font-semibold uppercase tracking-[0.14em] text-[var(--accent)]">
               {copy.termsGate.doesNotTitle}
             </p>
-            <p className="mt-2">{copy.termsGate.doesNotBody}</p>
+            <p className="mt-2.5">{copy.termsGate.doesNotBody}</p>
           </article>
-          <article className="rounded-[22px] border border-[var(--line)] bg-white/75 p-4 text-sm leading-7 text-slate-700">
-            <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[var(--accent)]">
+          <article className="theme-card rounded-[22px] border border-slate-200/80 p-4 text-sm leading-6 text-slate-800 shadow-[0_16px_34px_-32px_rgba(15,23,42,0.28)]">
+            <p className="text-xs font-semibold uppercase tracking-[0.14em] text-[var(--accent)]">
               {copy.termsGate.simplifyTitle}
             </p>
-            <p className="mt-2">{copy.termsGate.simplifyBody}</p>
+            <p className="mt-2.5">{copy.termsGate.simplifyBody}</p>
           </article>
         </div>
 
-        <div className="mt-6 rounded-[24px] border border-[var(--line)] bg-white/75 p-4 text-sm leading-7 text-slate-700">
+        <div className="mt-5 rounded-[24px] border border-slate-200/80 bg-white px-4 py-4 text-sm leading-7 text-slate-800 shadow-[0_18px_40px_-36px_rgba(15,23,42,0.35)]">
           {copy.termsGate.byContinuing}{" "}
           <Link
             href="/about"
@@ -107,7 +107,7 @@ export function TermsGate() {
           .
         </div>
 
-        <label className="mt-6 flex items-start gap-3 rounded-[22px] border border-[var(--line)] bg-white/70 p-4 text-sm font-medium text-slate-800">
+        <label className="mt-5 flex items-start gap-3 rounded-[22px] border border-slate-200/80 bg-white px-4 py-4 text-sm font-medium text-slate-900 shadow-[0_18px_40px_-36px_rgba(15,23,42,0.35)]">
           <input
             type="checkbox"
             checked={checked}
@@ -117,7 +117,7 @@ export function TermsGate() {
           <span>{copy.termsGate.checkbox}</span>
         </label>
 
-        <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+        <div className="mt-5 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
           <p className="text-sm leading-6 text-slate-500">
             {copy.termsGate.reviewAnytime}
           </p>

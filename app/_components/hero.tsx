@@ -13,10 +13,7 @@ export function Hero() {
       <div className="max-w-4xl">
         <div className="absolute -left-10 top-14 h-40 w-40 rounded-full bg-[rgba(86,120,255,0.14)] blur-3xl" />
         <div className="absolute right-0 top-0 h-px w-full bg-[linear-gradient(90deg,transparent,rgba(86,120,255,0.8),transparent)]" />
-        <div className="inline-flex rounded-full border border-white bg-white/72 px-3 py-1 text-xs font-semibold tracking-[0.18em] text-[var(--accent-strong)]">
-          {copy.hero.badge}
-        </div>
-        <h1 className="mt-5 max-w-4xl text-4xl font-semibold tracking-tight text-slate-950 sm:text-5xl">
+        <h1 className="max-w-4xl text-4xl font-semibold tracking-tight text-slate-950 sm:text-5xl">
           {copy.hero.title}
         </h1>
         <p className="mt-5 max-w-2xl text-base leading-8 text-slate-600 sm:text-lg">

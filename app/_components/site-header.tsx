@@ -26,7 +26,7 @@ export function SiteHeader() {
     <header className="sticky top-0 z-50 px-4 pt-2 sm:px-6 lg:px-8">
       <div className="theme-glass mx-auto max-w-7xl rounded-[32px] border border-white/70 shadow-[0_18px_60px_-38px_rgba(15,23,42,0.45)] backdrop-blur-2xl">
         <div className="flex min-h-14 items-center justify-between gap-3 px-4 py-2.5 sm:px-6">
-          <Link href="/" className="group flex items-center gap-3 rounded-full">
+          <Link href="/" className="group flex min-w-0 flex-1 items-center gap-3 rounded-full">
             <span className="transition-transform duration-200 group-hover:scale-[1.03]">
               <WaypointMark className="h-10 w-10 sm:h-11 sm:w-11" />
             </span>
@@ -40,7 +40,7 @@ export function SiteHeader() {
             </span>
           </Link>
 
-          <div className="flex items-center gap-2">
+          <div className="flex shrink-0 items-center gap-1.5 sm:gap-2">
             <Link
               href="/about"
               className="hidden rounded-full border border-[var(--line)] bg-white/80 px-4 py-2 text-sm font-medium text-slate-700 transition hover:border-slate-300 hover:text-slate-950 lg:inline-flex"
